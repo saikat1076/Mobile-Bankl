@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.css" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Payoo Dashboard</title>
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #1a1f3c, #3d2b78, #0b7189);
+            background-size: 400% 400%;
+            animation: gradientMove 10s ease infinite;
+        }
+
+
+
+        .glass {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+
+<body class="flex items-center justify-center p-10 min-h-screen">
+
+    <div class="mockup-phone scale-110">
+        <div class="mockup-phone-camera"></div>
+
+        <div class="mockup-phone-display bg-neutral-900 text-white p-4 overflow-y-auto">
+
+            <!-- TOP BALANCE CARD -->
+            <div class="glass rounded-2xl p-6 text-center mb-6 shadow-xl shadow-indigo-500/20">
+                <p class="text-sm opacity-70">Total Balance</p>
+                <h1 id="total-amount" class="text-4xl font-bold text-indigo-300 mt-1"> 12540.00</h1>
+            </div>
+
+            <!-- ACTION BUTTONS -->
+            <div class="grid grid-cols-2 gap-4 mb-8">
+
+                <button id="addMoney" class="glass p-5 rounded-xl text-center bg-indigo-500/30 transition">
+                    Add Money
+                </button>
+
+                <button id="sendMoney" class="glass p-5 rounded-xl text-center ">
+                    Cash Out
+                </button>
+
+                <button id="payBill" class="glass p-5 rounded-xl text-center ">
+                    Pay Bill
+                </button>
+
+                <button id="txnHistory" class="glass p-5 rounded-xl text-center ">
+                    Txn History
+                </button>
+            </div>
+
+            <!-- add MONEY FORM -->
+            <form class="glass p-6 rounded-2xl shadow-lg  shadow-indigo-500/20" id="addMoneyForm">
+
+                <h2 class="text-xl font-bold mb-4 text-indigo-300">add Money</h2>
+
+                <!-- Recipient -->
+                <label class="label">Recipient Number</label>
+                <input type="number" name="recipient" required
+                    class="input input-bordered w-full bg-black/30 border-indigo-400/30 mb-3"
+                    placeholder="e.g. 017XXXXXXXX" />
+
+                <!-- Amount -->
+                <label class="label">Amount</label>
+                <input type="number" name="amount" required id="add-amount"
+                    class="input input-bordered w-full bg-black/30 border-indigo-400/30 mb-3"
+                    placeholder="Enter amount" />
+
+                <!-- Password -->
+                <label class="label">Password</label>
+                <input type="password" name="password" required autocomplete="off" id="add-password"
+                    class="input input-bordered w-full bg-black/30 border-indigo-400/30 mb-4"
+                    placeholder="Enter your Payoo password" />
+
+                <button id="add-money" class="btn btn-primary w-full rounded-full">
+                    add Money
+                </button>
+            </form>
+
+
+
+
+
+            <!-- SEND MONEY FORM -->
+            <form class="glass p-6 rounded-2xl shadow-lg hidden shadow-indigo-500/20" id="sendMoneyForm">
+
+                <h2 class="text-xl font-bold mb-4 text-indigo-300">Send Money</h2>
+
+                <!-- Recipient -->
+                <label class="label">Recipient Number</label>
+                <input type="number" name="recipient" required
+                    class="input input-bordered w-full bg-black/30 border-indigo-400/30 mb-3"
+                    placeholder="e.g. 017XXXXXXXX" />
+
+                <!-- Amount -->
+                <label class="label">Amount</label>
+                <input type="number" name="amount" required id="send-amount"
+                    class="input input-bordered w-full bg-black/30 border-indigo-400/30 mb-3"
+                    placeholder="Enter amount" />
+
+                <!-- Password -->
+                <label class="label">Password</label>
+                <input type="password" name="password" required autocomplete="off" id="send-password"
+                    class="input input-bordered w-full bg-black/30 border-indigo-400/30 mb-4"
+                    placeholder="Enter your Payoo password" />
+
+                <button id="send-money" class="btn btn-primary w-full rounded-full">
+                    Send Money
+                </button>
+            </form>
+
+
+
+            <!-- Pay Bill FORM -->
+            <form class="glass p-6 rounded-2xl shadow-lg hidden shadow-indigo-500/20" id="payBillForm">
+
+                <h2 class="text-xl font-bold mb-4 text-indigo-300">Pay Bill</h2>
+
+                <!-- Recipient -->
+                <label class="label">Bill Category</label>
+                <input id="bill-category" type="text" name="bill" required 
+                    class="input input-bordered w-full bg-black/30 border-indigo-400/30 mb-3"
+                    placeholder="Bill Category" />
+
+                <!-- Amount -->
+                <label class="label">Amount</label>
+                <input type="number" name="amount" required id="bill-amount"
+                    class="input input-bordered w-full bg-black/30 border-indigo-400/30 mb-3"
+                    placeholder="Enter amount" />
+
+                <!-- Password -->
+                <label class="label">Password</label>
+                <input type="password" name="password" required autocomplete="off" id="bill-password"
+                    class="input input-bordered w-full bg-black/30 border-indigo-400/30 mb-4"
+                    placeholder="Enter your Payoo password" />
+
+                <button id="pay-bill" class="btn btn-primary w-full rounded-full">
+                    Pay Bill
+                </button>
+            </form>
+
+            <!-- txln history -->
+
+            <div id="txln-history" class="hidden">
+                <h1 class="flex justify-center font-bold text-black bg-yellow-300">TXN HISTORY</h1>
+            </div>
+
+
+        </div>
+    </div>
+    <script src="./utilitis.js"></script>
+    <script src="./function2.js"></script>
+</body>
+
+</html>
